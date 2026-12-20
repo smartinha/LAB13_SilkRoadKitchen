@@ -35,7 +35,7 @@ export default function MenuScreen() {
           ))}
         </View>
       ))}
-      <Pressable accessibilityRole="button" onPress={() => router.push('/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table and pre-order</Text></Pressable>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table and pre-order</Text></Pressable>
     </ScrollView>
   );
 }

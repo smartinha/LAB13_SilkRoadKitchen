@@ -35,7 +35,7 @@ export default function BookingsScreen() {
       <Text style={styles.title}>My Bookings</Text>
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       {bookings.length === 0 ? (
-        <View style={styles.empty}><Text style={styles.emptyIcon}>▢</Text><Text style={styles.emptyTitle}>No bookings yet</Text><Text style={styles.emptyBody}>Choose a time and pre-order dishes to create your first booking.</Text><Pressable accessibilityRole="button" onPress={() => router.push('/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table</Text></Pressable></View>
+        <View style={styles.empty}><Text style={styles.emptyIcon}>▢</Text><Text style={styles.emptyTitle}>No bookings yet</Text><Text style={styles.emptyBody}>Choose a time and pre-order dishes to create your first booking.</Text><Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table</Text></Pressable></View>
       ) : bookings.map((booking) => {
         const expanded = expandedId === booking.id;
         return (

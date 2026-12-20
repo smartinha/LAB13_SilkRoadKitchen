@@ -25,7 +25,7 @@ export default function HomeScreen() {
         <View style={styles.openDot} />
         <Text style={styles.hoursText}>Open daily · 11:00–23:00</Text>
       </View>
-      <Pressable accessibilityRole="button" style={styles.primaryButton} onPress={() => router.push('/book')}>
+      <Pressable accessibilityRole="button" style={styles.primaryButton} onPress={() => router.push('/(tabs)/book')}>
         <Text style={styles.primaryText}>Book a table</Text>
       </Pressable>
       <Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={() => router.navigate('/menu')}>
