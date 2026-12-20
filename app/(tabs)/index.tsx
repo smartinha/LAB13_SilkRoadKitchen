@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 26, paddingBottom: 24 },
   eyebrow: { color: COLORS.terracotta, fontSize: 13, fontWeight: '800', letterSpacing: 2 },
   title: { color: COLORS.ink, fontSize: 36, lineHeight: 42, fontWeight: '800', marginTop: 6 },
-  hero: { height: 230, borderRadius: 24, backgroundColor: COLORS.sand, overflow: 'hidden', marginTop: 22, justifyContent: 'flex-end', alignItems: 'center' },
+  hero: { width: '100%', alignSelf: 'stretch', height: 260, borderRadius: 24, backgroundColor: COLORS.sand, overflow: 'hidden', marginTop: 22, justifyContent: 'flex-end', alignItems: 'center' },
   heroImage: { borderRadius: 24 },
   heroShade: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(30, 23, 18, 0.22)' },
   heroCaption: { marginBottom: 15, color: COLORS.white, fontSize: 15, fontWeight: '800', textShadowColor: 'rgba(0,0,0,0.6)', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
