@@ -12,6 +12,7 @@ const DISH_PHOTOS: Record<string, number> = {
   shurpa: require('../../assets/images/shurpa.jpg'),
   mastava: require('../../assets/images/mastava.webp'),
   'caesar-salad': require('../../assets/images/caesar-salad.jpg'),
+  'greek-salad': require('../../assets/images/greek-salad.png'),
 };
 
 export function DishIllustration({ itemId, size = 64 }: DishIllustrationProps) {
