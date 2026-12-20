@@ -33,6 +33,14 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build web app
         run: pnpm exec expo export --platform web
+      - name: Add clean route URLs for GitHub Pages
+        run: |
+          find dist -maxdepth 1 -type f -name '*.html' ! -name 'index.html' -print0 | while IFS= read -r -d '' page; do
+            route="${page#dist/}"
+            route="${route%.html}"
+            mkdir -p "dist/$route"
+            cp "$page" "dist/$route/index.html"
+          done
       - name: Upload Pages files
         uses: actions/upload-pages-artifact@v3
         with:
