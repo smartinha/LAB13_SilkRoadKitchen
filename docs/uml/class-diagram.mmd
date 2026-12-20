@@ -1,0 +1,48 @@
+classDiagram
+    class Customer {
+      +string id
+      +string name
+      +string phone
+    }
+    class RestaurantTable {
+      +string id
+      +int number
+      +int seats
+      +isFree(date, time, durationMinutes) bool
+    }
+    class Booking {
+      +string id
+      +string confirmationNumber
+      +Date date
+      +Time time
+      +int guestCount
+      +BookingStatus status
+      +confirm() void
+      +cancel() void
+    }
+    class BookingStatus {
+      <<enumeration>>
+      requested
+      confirmed
+      cancelled
+    }
+    class PreOrder {
+      +total() int
+      +kitchenStartTime() Time
+    }
+    class OrderItem {
+      +int quantity
+      +subtotal() int
+    }
+    class MenuItem {
+      +string name
+      +string category
+      +int priceUzs
+      +int preparationTimeMinutes
+    }
+    Customer "1" --> "0..*" Booking : makes
+    RestaurantTable "1" --> "0..*" Booking : reserved at different times
+    Booking "1" *-- "0..1" PreOrder : has
+    PreOrder "1" *-- "1..*" OrderItem : contains
+    OrderItem "0..*" --> "1" MenuItem : refers to
+    Booking --> BookingStatus

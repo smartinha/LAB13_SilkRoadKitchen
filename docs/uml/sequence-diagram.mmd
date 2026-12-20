@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor Guest
+    participant App
+    participant BookingService
+    participant Table
+    participant Kitchen
+    Guest->>App: chooseSlot(date, time, guests)
+    App->>BookingService: findFreeTable(date, time, guests)
+    BookingService->>Table: isFree(date, time, guests)
+    Table-->>BookingService: free table or unavailable
+    alt table found
+        BookingService-->>App: available(table)
+        App-->>Guest: show available time and table
+        loop for each chosen dish
+            Guest->>App: addDish(menuItem, quantity)
+            App-->>Guest: update item list and total UZS
+        end
+        Guest->>App: confirm(name, phone, preOrder)
+        App->>BookingService: createBooking(slot, guests, customer, preOrder)
+        BookingService->>BookingService: create booking and pre-order
+        BookingService->>Kitchen: sendPreOrder(booking, items, kitchenStartTime)
+        Kitchen-->>BookingService: accepted
+        BookingService-->>App: confirmationNumber
+        App-->>Guest: show booking confirmation
+    else no free table
+        BookingService-->>App: suggestAlternativeTimes(date, guests)
+        App-->>Guest: show available alternatives
+    end
