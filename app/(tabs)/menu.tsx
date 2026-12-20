@@ -35,6 +35,7 @@ export default function MenuScreen() {
           ))}
         </View>
       ))}
+      <Pressable accessibilityRole="button" onPress={() => router.push('/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table and pre-order</Text></Pressable>
     </ScrollView>
   );
 }
@@ -53,4 +54,6 @@ const styles = StyleSheet.create({
   dishName: { color: COLORS.ink, fontSize: 17, fontWeight: '700' },
   price: { marginTop: 5, color: COLORS.terracotta, fontSize: 16, fontWeight: '800' },
   chevron: { paddingHorizontal: 4, color: COLORS.muted, fontSize: 28 },
+  bookButton: { minHeight: 56, marginTop: 10, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.terracotta },
+  bookButtonText: { color: COLORS.white, fontSize: 17, fontWeight: '800' },
 });

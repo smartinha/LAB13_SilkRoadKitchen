@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { MENU_ITEMS, formatPrice } from '../../src/data/menu';
@@ -35,7 +35,7 @@ export default function BookingsScreen() {
       <Text style={styles.title}>My Bookings</Text>
       {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
       {bookings.length === 0 ? (
-        <View style={styles.empty}><Text style={styles.emptyIcon}>▢</Text><Text style={styles.emptyTitle}>No bookings yet</Text><Text style={styles.emptyBody}>Your confirmed table reservations will appear here.</Text></View>
+        <View style={styles.empty}><Text style={styles.emptyIcon}>▢</Text><Text style={styles.emptyTitle}>No bookings yet</Text><Text style={styles.emptyBody}>Choose a time and pre-order dishes to create your first booking.</Text><Pressable accessibilityRole="button" onPress={() => router.push('/book')} style={styles.bookButton}><Text style={styles.bookButtonText}>Book a table</Text></Pressable></View>
       ) : bookings.map((booking) => {
         const expanded = expandedId === booking.id;
         return (
@@ -63,6 +63,8 @@ const styles = StyleSheet.create({
   emptyIcon: { color: COLORS.terracotta, fontSize: 42 },
   emptyTitle: { marginTop: 10, color: COLORS.ink, fontSize: 20, fontWeight: '800' },
   emptyBody: { marginTop: 6, textAlign: 'center', color: COLORS.muted, fontSize: 15, lineHeight: 21 },
+  bookButton: { minHeight: 56, width: '100%', marginTop: 18, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.terracotta },
+  bookButtonText: { color: COLORS.white, fontSize: 18, fontWeight: '800' },
   card: { padding: 15, marginBottom: 13, borderRadius: 17, backgroundColor: COLORS.white },
   cardTop: { flexDirection: 'row', alignItems: 'flex-start' },
   cardText: { flex: 1 },
