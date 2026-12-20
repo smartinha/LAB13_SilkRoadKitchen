@@ -1,11 +1,11 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { MENU_ITEMS, formatPrice } from '../../src/data/menu';
-import { createBooking } from '../../src/services/bookingStorage';
-import { getOrderTotal } from '../../src/services/preOrder';
-import type { Booking, OrderLine } from '../../src/types/booking';
-import { COLORS } from '../../src/theme';
+import { MENU_ITEMS, formatPrice } from '../src/data/menu';
+import { createBooking } from '../src/services/bookingStorage';
+import { getOrderTotal } from '../src/services/preOrder';
+import type { Booking, OrderLine } from '../src/types/booking';
+import { COLORS } from '../src/theme';
 
 function readItems(value: string | string[] | undefined): OrderLine[] {
   if (typeof value !== 'string') return [];

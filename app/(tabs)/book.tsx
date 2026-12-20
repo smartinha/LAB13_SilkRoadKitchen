@@ -38,7 +38,7 @@ export default function BookTableScreen() {
   function continueToPreOrder(selectedTime = time) {
     const selectedTable = findFreeTable(TABLES, reservations, date, selectedTime, guests);
     if (!selectedTable) return;
-    router.push({ pathname: '../preorder', params: { date, time: selectedTime, guests: String(guests), tableId: selectedTable.id, tableNumber: String(selectedTable.number) } });
+    router.push({ pathname: '/preorder', params: { date, time: selectedTime, guests: String(guests), tableId: selectedTable.id, tableNumber: String(selectedTable.number) } });
   }
 
   return (

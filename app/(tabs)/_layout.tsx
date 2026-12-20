@@ -17,8 +17,6 @@ export default function TabLayout() {
       <Tabs.Screen name="bookings" options={{ title: 'My Bookings' }} />
       <Tabs.Screen name="book" options={{ title: 'Book' }} />
       <Tabs.Screen name="dish/[id]" options={{ href: null, title: 'Dish details' }} />
-      <Tabs.Screen name="preorder" options={{ href: null, title: 'Pre-order' }} />
-      <Tabs.Screen name="confirm" options={{ href: null, title: 'Confirm booking' }} />
     </Tabs>
   );
 }

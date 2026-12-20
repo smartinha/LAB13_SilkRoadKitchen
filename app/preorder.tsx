@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { MENU_ITEMS, formatPrice } from '../../src/data/menu';
-import { getKitchenStartTime, getOrderTotal, getItemSubtotal, isPreOrderDeadlineOpen } from '../../src/services/preOrder';
-import type { OrderLine } from '../../src/types/booking';
-import { COLORS } from '../../src/theme';
+import { MENU_ITEMS, formatPrice } from '../src/data/menu';
+import { getKitchenStartTime, getOrderTotal, getItemSubtotal, isPreOrderDeadlineOpen } from '../src/services/preOrder';
+import type { OrderLine } from '../src/types/booking';
+import { COLORS } from '../src/theme';
 
 export default function PreOrderScreen() {
   const params = useLocalSearchParams<{ date: string; time: string; guests: string; tableNumber: string }>();
@@ -20,7 +20,7 @@ export default function PreOrderScreen() {
 
   function continueToConfirmation() {
     if (!deadlineOpen || lines.length === 0) return;
-    router.push({ pathname: '../confirm', params: { date: params.date, time: params.time, guests: params.guests, tableNumber: params.tableNumber, items: JSON.stringify(lines) } });
+    router.push({ pathname: '/confirm', params: { date: params.date, time: params.time, guests: params.guests, tableNumber: params.tableNumber, items: JSON.stringify(lines) } });
   }
 
   return (
