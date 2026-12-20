@@ -6,6 +6,12 @@ import { getKitchenStartTime, getOrderTotal, getItemSubtotal, isPreOrderDeadline
 import type { OrderLine } from '../src/types/booking';
 import { COLORS } from '../src/theme';
 
+const MENU_SECTIONS = [
+  { title: 'Starters', category: 'Starters' },
+  { title: 'Main food', category: 'Main dishes' },
+  { title: 'Salads', category: 'Salads' },
+] as const;
+
 export default function PreOrderScreen() {
   const params = useLocalSearchParams<{ date: string; time: string; guests: string; tableId: string; tableNumber: string }>();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -32,9 +38,19 @@ export default function PreOrderScreen() {
 
       {!deadlineOpen && <View style={styles.warning}><Text style={styles.warningTitle}>This time is too soon</Text><Text style={styles.warningText}>Please place your pre-order at least two hours before your booking. Go back and choose a later time.</Text></View>}
 
-      {MENU_ITEMS.map((item) => {
-        const quantity = quantities[item.id] ?? 0;
-        return <View key={item.id} style={styles.dishRow}><View style={styles.dishArt}><Text style={styles.emoji}>{item.illustration}</Text></View><View style={styles.dishInfo}><Text style={styles.dishName}>{item.name}</Text><Text style={styles.price}>{formatPrice(item.priceUzs)}</Text>{quantity > 0 && <Text style={styles.subtotal}>Subtotal {formatPrice(getItemSubtotal({ menuItemId: item.id, quantity }))}</Text>}</View><View style={styles.quantity}><Pressable accessibilityLabel={`Remove one ${item.name}`} onPress={() => changeQuantity(item.id, -1)} style={styles.quantityButton}><Text style={styles.quantityText}>−</Text></Pressable><Text style={styles.quantityValue}>{quantity}</Text><Pressable accessibilityLabel={`Add one ${item.name}`} onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}><Text style={styles.quantityText}>+</Text></Pressable></View></View>;
+      {MENU_SECTIONS.map((section) => {
+        const sectionItems = MENU_ITEMS.filter((item) => item.category === section.category);
+        if (sectionItems.length === 0) return null;
+
+        return (
+          <View key={section.category}>
+            <Text style={styles.sectionHeading}>{section.title}</Text>
+            {sectionItems.map((item) => {
+              const quantity = quantities[item.id] ?? 0;
+              return <View key={item.id} style={styles.dishRow}><View style={styles.dishArt}><Text style={styles.emoji}>{item.illustration}</Text></View><View style={styles.dishInfo}><Text style={styles.dishName}>{item.name}</Text><Text style={styles.price}>{formatPrice(item.priceUzs)}</Text>{quantity > 0 && <Text style={styles.subtotal}>Subtotal {formatPrice(getItemSubtotal({ menuItemId: item.id, quantity }))}</Text>}</View><View style={styles.quantity}><Pressable accessibilityLabel={'Remove one ' + item.name} onPress={() => changeQuantity(item.id, -1)} style={styles.quantityButton}><Text style={styles.quantityText}>−</Text></Pressable><Text style={styles.quantityValue}>{quantity}</Text><Pressable accessibilityLabel={'Add one ' + item.name} onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}><Text style={styles.quantityText}>+</Text></Pressable></View></View>;
+            })}
+          </View>
+        );
       })}
 
       <View style={styles.totalCard}><Text style={styles.totalLabel}>Total</Text><Text style={styles.totalValue}>{formatPrice(total)}</Text>{kitchenStart && <Text style={styles.kitchen}>Kitchen should start by {kitchenStart}</Text>}</View>
@@ -53,6 +69,7 @@ const styles = StyleSheet.create({
   warning: { padding: 14, borderRadius: 16, backgroundColor: '#FBE7DE', marginBottom: 14 },
   warningTitle: { color: COLORS.terracotta, fontSize: 17, fontWeight: '800' },
   warningText: { marginTop: 5, color: COLORS.ink, fontSize: 15, lineHeight: 21 },
+  sectionHeading: { marginTop: 10, marginBottom: 10, color: COLORS.ink, fontSize: 22, fontWeight: '800' },
   dishRow: { minHeight: 96, flexDirection: 'row', alignItems: 'center', padding: 10, marginBottom: 10, borderRadius: 16, backgroundColor: COLORS.white },
   dishArt: { width: 56, height: 56, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.sand },
   emoji: { fontSize: 30 },
