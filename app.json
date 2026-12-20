@@ -9,6 +9,6 @@
     "newArchEnabled": true,
     "plugins": ["expo-router"],
     "web": { "bundler": "metro", "output": "static" },
-    "experiments": { "baseUrl": "/lab13intro" }
+    "experiments": { "baseUrl": "/LAB13_Silk.Road.Kitchen" }
   }
 }
