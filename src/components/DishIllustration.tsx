@@ -16,7 +16,7 @@ const DISH_PHOTOS: Record<string, number> = {
 };
 
 export function DishIllustration({ itemId, size = 64 }: DishIllustrationProps) {
-  const photo = DISH_PHOTOS[itemId];
+  const photo = DISH_PHOTOS[itemId] ?? (itemId.includes('samsa') ? require('../../assets/images/samsa.jpg') : undefined);
   if (photo) {
     return (
       <Image
