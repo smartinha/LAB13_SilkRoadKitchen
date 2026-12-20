@@ -7,7 +7,7 @@ import type { OrderLine } from '../src/types/booking';
 import { COLORS } from '../src/theme';
 
 export default function PreOrderScreen() {
-  const params = useLocalSearchParams<{ date: string; time: string; guests: string; tableNumber: string }>();
+  const params = useLocalSearchParams<{ date: string; time: string; guests: string; tableId: string; tableNumber: string }>();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const lines = useMemo<OrderLine[]>(() => MENU_ITEMS.filter((item) => (quantities[item.id] ?? 0) > 0).map((item) => ({ menuItemId: item.id, quantity: quantities[item.id] })), [quantities]);
   const deadlineOpen = isPreOrderDeadlineOpen(params.date, params.time);
@@ -20,7 +20,7 @@ export default function PreOrderScreen() {
 
   function continueToConfirmation() {
     if (!deadlineOpen || lines.length === 0) return;
-    router.push({ pathname: '/confirm', params: { date: params.date, time: params.time, guests: params.guests, tableNumber: params.tableNumber, items: JSON.stringify(lines) } });
+    router.push({ pathname: '/confirm', params: { date: params.date, time: params.time, guests: params.guests, tableId: params.tableId, tableNumber: params.tableNumber, items: JSON.stringify(lines) } });
   }
 
   return (
