@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { COLORS } from '../theme';
 
 type DishIllustrationProps = {
@@ -6,7 +6,28 @@ type DishIllustrationProps = {
   size?: number;
 };
 
+const DISH_PHOTOS: Record<string, number> = {
+  'wedding-plov': require('../../assets/images/wedding-plov.jpg'),
+  lagman: require('../../assets/images/lagman.jpg'),
+  shurpa: require('../../assets/images/shurpa.jpg'),
+  mastava: require('../../assets/images/mastava.webp'),
+  'caesar-salad': require('../../assets/images/caesar-salad.jpg'),
+};
+
 export function DishIllustration({ itemId, size = 64 }: DishIllustrationProps) {
+  const photo = DISH_PHOTOS[itemId];
+  if (photo) {
+    return (
+      <Image
+        accessible
+        accessibilityLabel={'Photo of ' + itemId.replaceAll('-', ' ')}
+        source={photo}
+        resizeMode="cover"
+        style={[styles.photo, { width: size, height: size, borderRadius: size * 0.24 }]}
+      />
+    );
+  }
+
   const isStarter = itemId.includes('samsa');
   const isSalad = itemId.includes('salad');
   const isNoodle = itemId === 'lagman';
@@ -86,6 +107,7 @@ export function DishIllustration({ itemId, size = 64 }: DishIllustrationProps) {
 }
 
 const styles = StyleSheet.create({
+  photo: { backgroundColor: '#EAD6B8' },
   canvas: { alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.sand, overflow: 'hidden' },
   plate: { position: 'absolute', backgroundColor: COLORS.cream, borderWidth: 2, borderColor: COLORS.white },
   foodBowl: { position: 'absolute', top: '27%', borderWidth: 2, borderColor: COLORS.cream, overflow: 'hidden' },
