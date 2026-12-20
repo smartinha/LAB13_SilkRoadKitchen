@@ -5,6 +5,7 @@ import { MENU_ITEMS, formatPrice } from '../src/data/menu';
 import { getKitchenStartTime, getOrderTotal, getItemSubtotal, isPreOrderDeadlineOpen } from '../src/services/preOrder';
 import type { OrderLine } from '../src/types/booking';
 import { COLORS } from '../src/theme';
+import { DishIllustration } from '../src/components/DishIllustration';
 
 const MENU_SECTIONS = [
   { title: 'Starters', category: 'Starters' },
@@ -47,7 +48,7 @@ export default function PreOrderScreen() {
             <Text style={styles.sectionHeading}>{section.title}</Text>
             {sectionItems.map((item) => {
               const quantity = quantities[item.id] ?? 0;
-              return <View key={item.id} style={styles.dishRow}><View style={styles.dishArt}><Text style={styles.emoji}>{item.illustration}</Text></View><View style={styles.dishInfo}><Text style={styles.dishName}>{item.name}</Text><Text style={styles.price}>{formatPrice(item.priceUzs)}</Text>{quantity > 0 && <Text style={styles.subtotal}>Subtotal {formatPrice(getItemSubtotal({ menuItemId: item.id, quantity }))}</Text>}</View><View style={styles.quantity}><Pressable accessibilityLabel={'Remove one ' + item.name} onPress={() => changeQuantity(item.id, -1)} style={styles.quantityButton}><Text style={styles.quantityText}>−</Text></Pressable><Text style={styles.quantityValue}>{quantity}</Text><Pressable accessibilityLabel={'Add one ' + item.name} onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}><Text style={styles.quantityText}>+</Text></Pressable></View></View>;
+              return <View key={item.id} style={styles.dishRow}><DishIllustration itemId={item.id} size={56} /><View style={styles.dishInfo}><Text style={styles.dishName}>{item.name}</Text><Text style={styles.price}>{formatPrice(item.priceUzs)}</Text>{quantity > 0 && <Text style={styles.subtotal}>Subtotal {formatPrice(getItemSubtotal({ menuItemId: item.id, quantity }))}</Text>}</View><View style={styles.quantity}><Pressable accessibilityLabel={'Remove one ' + item.name} onPress={() => changeQuantity(item.id, -1)} style={styles.quantityButton}><Text style={styles.quantityText}>−</Text></Pressable><Text style={styles.quantityValue}>{quantity}</Text><Pressable accessibilityLabel={'Add one ' + item.name} onPress={() => changeQuantity(item.id, 1)} style={styles.quantityButton}><Text style={styles.quantityText}>+</Text></Pressable></View></View>;
             })}
           </View>
         );
@@ -71,8 +72,6 @@ const styles = StyleSheet.create({
   warningText: { marginTop: 5, color: COLORS.ink, fontSize: 15, lineHeight: 21 },
   sectionHeading: { marginTop: 10, marginBottom: 10, color: COLORS.ink, fontSize: 22, fontWeight: '800' },
   dishRow: { minHeight: 96, flexDirection: 'row', alignItems: 'center', padding: 10, marginBottom: 10, borderRadius: 16, backgroundColor: COLORS.white },
-  dishArt: { width: 56, height: 56, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.sand },
-  emoji: { fontSize: 30 },
   dishInfo: { flex: 1, marginLeft: 10 },
   dishName: { color: COLORS.ink, fontSize: 15, fontWeight: '800' },
   price: { marginTop: 3, color: COLORS.terracotta, fontSize: 14, fontWeight: '700' },

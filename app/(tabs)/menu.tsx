@@ -3,13 +3,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { MENU_ITEMS, formatPrice } from '../../src/data/menu';
 import type { MenuItem } from '../../src/types/menu';
 import { COLORS } from '../../src/theme';
+import { DishIllustration } from '../../src/components/DishIllustration';
 
 function DishCard({ item }: { item: MenuItem }) {
   return (
     <Pressable accessibilityRole="button" onPress={() => router.push(`../dish/${item.id}`)} style={styles.card}>
-      <View style={styles.illustration}>
-        <Text style={styles.illustrationText}>{item.illustration}</Text>
-      </View>
+      <DishIllustration itemId={item.id} size={64} />
       <View style={styles.cardText}>
         <Text style={styles.dishName}>{item.name}</Text>
         <Text style={styles.price}>{formatPrice(item.priceUzs)}</Text>
@@ -48,8 +47,6 @@ const styles = StyleSheet.create({
   section: { marginTop: 24 },
   category: { marginBottom: 10, color: COLORS.ink, fontSize: 20, fontWeight: '800' },
   card: { minHeight: 92, flexDirection: 'row', alignItems: 'center', padding: 12, marginBottom: 10, borderRadius: 18, backgroundColor: COLORS.white },
-  illustration: { width: 64, height: 64, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.sand },
-  illustrationText: { fontSize: 34 },
   cardText: { flex: 1, marginLeft: 13 },
   dishName: { color: COLORS.ink, fontSize: 17, fontWeight: '700' },
   price: { marginTop: 5, color: COLORS.terracotta, fontSize: 16, fontWeight: '800' },

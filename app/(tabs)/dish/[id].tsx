@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { MENU_ITEMS, formatPrice } from '../../../src/data/menu';
 import { COLORS } from '../../../src/theme';
+import { DishIllustration } from '../../../src/components/DishIllustration';
 
 export default function DishDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -24,7 +25,7 @@ export default function DishDetailsScreen() {
         <Text style={styles.backText}>‹  Back to menu</Text>
       </Pressable>
       <View style={styles.hero}>
-        <Text style={styles.illustration}>{item.illustration}</Text>
+        <DishIllustration itemId={item.id} size={176} />
       </View>
       <Text style={styles.category}>{item.category}</Text>
       <Text style={styles.title}>{item.name}</Text>
@@ -43,7 +44,6 @@ const styles = StyleSheet.create({
   backButton: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' },
   backText: { color: COLORS.terracotta, fontSize: 17, fontWeight: '700' },
   hero: { height: 240, borderRadius: 24, marginTop: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: COLORS.sand },
-  illustration: { fontSize: 92 },
   category: { marginTop: 24, color: COLORS.terracotta, fontSize: 14, fontWeight: '800', letterSpacing: 1 },
   title: { marginTop: 5, color: COLORS.ink, fontSize: 32, fontWeight: '800' },
   price: { marginTop: 8, color: COLORS.terracotta, fontSize: 20, fontWeight: '800' },
