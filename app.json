@@ -8,6 +8,7 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "plugins": ["expo-router"],
-    "web": { "bundler": "metro" }
+    "web": { "bundler": "metro", "output": "static" },
+    "experiments": { "baseUrl": "/lab13intro" }
   }
 }
