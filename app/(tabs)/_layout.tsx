@@ -8,8 +8,10 @@ export default function TabLayout() {
         headerShown: false,
         tabBarActiveTintColor: COLORS.terracotta,
         tabBarInactiveTintColor: COLORS.muted,
-        tabBarStyle: { height: 68, paddingTop: 8, paddingBottom: 8, backgroundColor: COLORS.white },
-        tabBarLabelStyle: { fontSize: 14, fontWeight: '600' },
+        tabBarIcon: () => null,
+        tabBarStyle: { height: 76, paddingTop: 6, paddingBottom: 6, backgroundColor: COLORS.white },
+        tabBarItemStyle: { marginHorizontal: 6, marginVertical: 6, borderWidth: 1, borderColor: COLORS.sand, borderRadius: 12 },
+        tabBarLabelStyle: { fontSize: 14, fontWeight: '700' },
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home' }} />
